@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"com.owl645630.minecraftmodpractice.MinecraftModPractice"
+		],
+		"client": [
+			"com.owl645630.minecraftmodpractice.MinecraftModPracticeClient"
 		]
 	},
 	"mixins": [
