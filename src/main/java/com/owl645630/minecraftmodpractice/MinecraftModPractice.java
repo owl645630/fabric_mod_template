@@ -19,6 +19,9 @@ public class MinecraftModPractice implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
+		ModItems.registerModItems();
+		ModParticles.registerModParticles();
+		ModEnchantments.registerModEnchantments();
 		LOGGER.info("Hello Fabric world!");
 	}
 }
