@@ -1,6 +1,8 @@
 # Gradle generated files
 .gradle/
 build/
+out/
+*.class
 
 # Minecraft dev run folder
 run/
@@ -8,6 +10,8 @@ run/
 # IntelliJ project files
 .idea/
 *.iml
+*.ipr
+*.iws
 
 # macOS
 .DS_Store
