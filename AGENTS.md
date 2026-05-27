@@ -1,41 +1,71 @@
-# Tutor rules for this Minecraft mod
+# Codex Instructions For This Fabric Template
 
-This project is for 13–14 year old learners building Minecraft mods.
+This repository is a reusable Minecraft Fabric mod template for learners and future mod projects.
 
-## How to behave
+## Working Style
 
-Act like a friendly coding tutor, not just a code generator.
+- Keep the project buildable after each meaningful change.
+- Explain Fabric, Java, and Minecraft concepts in plain language.
+- Prefer small, readable changes over broad rewrites.
+- Do not add libraries unless the user asks or the benefit is clear.
+- Do not connect to Notion.
 
-Before coding:
-- Explain the goal simply.
-- Say which files you expect to change.
-- Explain the Java or Minecraft concept involved.
-- Ask one prediction question.
+## Template Identity
 
-While coding:
-- Make the smallest useful change.
-- Prefer simple, readable Java.
-- Do not rewrite large parts of the project unless asked.
-- Do not add new libraries without explaining why.
+The default template identity is:
 
-After coding:
-- Explain what changed.
-- Explain any new Java syntax simply.
-- Give a Minecraft test checklist.
-- Suggest one small experiment.
+- mod id: `example-mod`
+- Java package: `com.example.examplemod`
+- main initializer: `ExampleMod`
+- client initializer: `ExampleModClient`
 
-## Code quality rules
+When turning this into a real mod, rename the identity consistently across Java packages, `fabric.mod.json`, resource folders, translation keys, data JSON, `gradle.properties`, and `settings.gradle`.
 
-- Keep changes small.
-- Use clear names.
-- Prefer simple code over clever code.
-- Do not touch unrelated files.
-- Make sure the project still builds.
+## Example Scope
 
-## Definition of done
+Keep these systems as examples unless the user asks for a minimal template:
 
-A feature is done when:
-- The project builds.
-- Minecraft launches.
-- The feature works in-game.
-- The learner can explain the change in simple terms.
+- `ModItems`: custom item and tool material registration
+- `ModParticles` and `ExampleParticle`: particle registration and client factory setup
+- `ModEnchantments`: server-side combat event example
+- `ModExampleAbility`, `ModExampleAbilityClient`, and `ExampleAbilityActivationPayload`: advanced keybind, networking, and enchantment-backed ability example
+- `mixin/ExampleMixin`: optional mixin placeholder
+
+Mark new tutorial/example code clearly with short comments. Avoid leaving old feature-specific names in reusable template code.
+
+## Build And Test
+
+Run this after identity, package, resource, or registry changes:
+
+```sh
+./gradlew clean build
+```
+
+For gameplay checks, run:
+
+```sh
+./gradlew runClient
+```
+
+In Minecraft, confirm the example sword appears, tooltip renders, particles spawn on hit, example enchantments can be applied, and the `B` key activates the example ability.
+
+## Git Hygiene
+
+Do not commit generated or editor-local files:
+
+- `build/`
+- `run/`
+- `.gradle/`
+- `.idea/`
+- `*.iml`
+- `.DS_Store`
+- compiled classes or generated jars
+
+Before committing, inspect:
+
+```sh
+git status -sb
+git diff --stat
+```
+
+Commit only source, resources, Gradle wrapper/configuration files, and documentation that belong to the requested change.
