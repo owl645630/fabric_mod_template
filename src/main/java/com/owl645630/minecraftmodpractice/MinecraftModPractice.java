@@ -22,6 +22,7 @@ public class MinecraftModPractice implements ModInitializer {
 		ModItems.registerModItems();
 		ModParticles.registerModParticles();
 		ModEnchantments.registerModEnchantments();
+		ModLightningWrath.registerModLightningWrath();
 		LOGGER.info("Hello Fabric world!");
 	}
 }

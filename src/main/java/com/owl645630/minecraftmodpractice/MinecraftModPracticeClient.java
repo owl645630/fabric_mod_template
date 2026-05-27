@@ -15,7 +15,7 @@ public class MinecraftModPracticeClient implements ClientModInitializer {
 			sprites -> (type, level, x, y, z, xd, yd, zd, random) ->
 				new StormbiteParticle(level, x, y, z, xd, yd, zd, sprites)
 		);
-		MinecraftModPractice.LOGGER.info("Registered client particle factory for Stormbite.");
+		ModLightningWrathClient.registerModLightningWrathClient();
 
 		// Tooltips are drawn on the client, so this callback belongs in client code.
 		ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {

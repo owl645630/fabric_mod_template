@@ -17,6 +17,5 @@ public final class ModParticles {
 	}
 
 	public static void registerModParticles() {
-		MinecraftModPractice.LOGGER.info("Registered particle type: {}", STORMBITE_PARTICLE);
 	}
 }
